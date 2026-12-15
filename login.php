@@ -1,86 +1,54 @@
 
 <?php
 
-require_once __DIR__ . '/helpers.php';
-require_once __DIR__ . '/session_guard.php';
+use function Dfp40443\alert;
 
-// Redirect if already logged in
-if (($_SESSION['authenticated'] ?? false) === true) {
-    header('Location: dashboard.php');
-    exit;
-}
+require_once __DIR__ . '/helpers.php';
 
 $messages = [
-    'invalid' => 'Invalid email or password.',
-    'login' => 'Please log in first.',
-    'timeout' => 'Your session has expired. Please log in again.',
-    'system' => 'System error. Please try again.'
+    'invalid' => 'E-mel atau kata laluan salah.',
+    'login'   => 'Sila log masuk dahulu.',
+    'timeout' => 'Sesi telah tamat. Sila log masuk semula.',
+    'system'  => 'Ralat sistem. Sila cuba sebentar lagi.',
 ];
 
-$error = $_GET['error'] ?? '';
+$error = (string) filter_input(INPUT_GET, 'error');
 
-$title = 'Login';
+$title = 'Log Masuk';
 
-require_once __DIR__ . '/header.php';
+require __DIR__ . '/header.php';
 ?>
 
-<div class="card shadow-sm">
-    <div class="card-body p-4">
+<h1 class="h3 mb-3">Log Masuk</h1>
 
-        <h2 class="text-center mb-4">
-            User Login
-        </h2>
+<?= isset($messages[$error]) ? alert($messages[$error]) : '' ?>
 
-        <?php
-        if (isset($messages[$error])) {
-            echo alert($messages[$error], 'danger');
-        }
-        ?>
+<form method="post" action="login_action.php">
 
-        <form method="POST" action="login_action.php">
+    <label for="email" class="form-label">E-mel</label>
 
-            <div class="mb-3">
+    <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control mb-3"
+        required
+    >
 
-                <label for="email" class="form-label">
-                    Email Address
-                </label>
+    <label for="password" class="form-label">Kata laluan</label>
 
-                <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    class="form-control"
-                    placeholder="Enter your email"
-                    required
-                >
+    <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control mb-3"
+        required
+    >
 
-            </div>
+    <button type="submit" class="btn btn-primary w-100">
+        Log Masuk
+    </button>
 
-            <div class="mb-3">
+</form>
 
-                <label for="password" class="form-label">
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    class="form-control"
-                    placeholder="Enter your password"
-                    required
-                >
-
-            </div>
-
-            <button type="submit"
-                class="btn btn-primary w-100">
-                Login
-            </button>
-
-        </form>
-
-    </div>
-</div>
-
-<?php require_once __DIR__ . '/footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

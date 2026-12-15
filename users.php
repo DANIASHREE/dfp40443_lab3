@@ -1,10 +1,12 @@
 
 <?php
 
+// Temporary data before topic 3.0 (MySQL)
+// Generate your own password hash
+
 return [
-    'daniashree12@gmail.com' => [
-        'name' => 'DANIASHREE A/P GANESAN',
-        'password_hash' => '$2y$10$NU6eGQRcMdy0fjpRIFChWeDTui7vEj8uZuJYLrYGu57Wb0GnLi8dO',
+    'ali@example.com' => [
+        'name' => 'Ali bin Abu',
+        'hash' => '$2y$10$NWhYKwdHbbgCq34Ka/g9.OcKULZC9wlpXn3me/KfwHlT7y9uo9pmG',
     ],
 ];
-
