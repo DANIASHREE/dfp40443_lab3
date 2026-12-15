@@ -1,4 +1,3 @@
-
 <?php
 
 // Temporary data before topic 3.0 (MySQL)

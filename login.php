@@ -1,4 +1,3 @@
-
 <?php
 
 use function Dfp40443\alert;
