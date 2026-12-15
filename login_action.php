@@ -1,46 +1,36 @@
+
 <?php
+
 require_once __DIR__ . '/session_guard.php';
 require_once __DIR__ . '/helpers.php';
-
-use function Dfp40443\load_users;
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: login.php');
     exit;
 }
 
-$email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+$email = strtolower(trim($_POST['email'] ?? ''));
 $password = $_POST['password'] ?? '';
 
-if (!$email || $password === '') {
-    header('Location: login.php?error=invalid');
-    exit;
-}
-
-try {
-    $users = load_users();
-} catch (\Throwable $e) {
-    error_log($e->getMessage());
-    header('Location: login.php?error=system');
-    exit;
-}
+$users = load_users();
 
 $user = $users[$email] ?? null;
 
-if (!$user || !password_verify($password, $user['password_hash'])) {
+if ($user === null) {
     header('Location: login.php?error=invalid');
     exit;
 }
 
-// Regenerate session ID after successful login
+if (!password_verify($password, $user['password_hash'])) {
+    header('Location: login.php?error=invalid');
+    exit;
+}
+
 session_regenerate_id(true);
 
-// Save login information
 $_SESSION['authenticated'] = true;
 $_SESSION['name'] = $user['name'];
 $_SESSION['last_activity'] = time();
 
-// Go to dashboard
 header('Location: dashboard.php');
 exit;
-

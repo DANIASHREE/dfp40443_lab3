@@ -1,27 +1,42 @@
 
 <?php
-const TIMEOUT = 10; // 15 minutes, in seconds
+
+const TIMEOUT = 900; // 15 minutes
 
 date_default_timezone_set('Asia/Kuala_Lumpur');
 
-// Secure session cookie
+// Session cookie settings
 session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'Lax',
-    'secure'   => !empty($_SERVER['HTTPS']),
+    'secure' => !empty($_SERVER['HTTPS'])
 ]);
 
 session_start();
 
-/** End the session completely */
+// End session
 function end_session(): void
 {
-    session_unset();
-    setcookie(session_name(), '', time() - 3600, '/');
+    $_SESSION = [];
+
+    if (ini_get('session.use_cookies')) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            time() - 3600,
+            $params['path'],
+            $params['domain'],
+            $params['secure'],
+            $params['httponly']
+        );
+    }
+
     session_destroy();
 }
 
-/** Allow logged-in users only */
+// Check login and timeout
 function require_login(): void
 {
     if (($_SESSION['authenticated'] ?? false) !== true) {
@@ -29,8 +44,11 @@ function require_login(): void
         exit;
     }
 
-    if (time() - $_SESSION['last_activity'] > TIMEOUT) {
+    $lastActivity = $_SESSION['last_activity'] ?? 0;
+
+    if (time() - $lastActivity > TIMEOUT) {
         end_session();
+
         header('Location: login.php?error=timeout');
         exit;
     }

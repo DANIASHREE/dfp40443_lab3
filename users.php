@@ -1,3 +1,4 @@
+
 <?php
 
 return [
@@ -6,3 +7,4 @@ return [
         'password_hash' => '$2y$10$NU6eGQRcMdy0fjpRIFChWeDTui7vEj8uZuJYLrYGu57Wb0GnLi8dO',
     ],
 ];
+
